@@ -5,6 +5,7 @@ from dotenv import load_dotenv
 from google import genai
 from backend.database import run_query
 from backend.sql_validator import validate_sql
+import streamlit as st
 
 # Find project root
 PROJECT_DIR = Path(__file__).resolve().parent.parent
@@ -13,10 +14,17 @@ PROJECT_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(PROJECT_DIR / ".env")
 
 # Get Gemini API key
+
 API_KEY = os.getenv("GEMINI_API_KEY")
 
 if not API_KEY:
-    raise ValueError("GEMINI_API_KEY not found in .env file")
+    try:
+        API_KEY = st.secrets["GEMINI_API_KEY"]
+    except Exception:
+        raise ValueError("GEMINI_API_KEY not configured.")
+
+if not API_KEY:
+    raise ValueError("GEMINI_API_KEY is empty.")
 
 # Initialize Gemini client
 client = genai.Client(api_key=API_KEY)
@@ -26,7 +34,7 @@ client = genai.Client(api_key=API_KEY)
 def ask_gemini(prompt):
 
     response = client.models.generate_content(
-        model="gemini-3.6-flash",
+        model="gemini-3.5-flash",
         contents=prompt
     )
 
