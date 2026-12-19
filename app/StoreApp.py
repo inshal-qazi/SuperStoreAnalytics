@@ -1,10 +1,18 @@
 
+import sys
+from pathlib import Path
+
+# Add project root to Python's module search path
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+
+if str(PROJECT_DIR) not in sys.path:
+    sys.path.insert(0, str(PROJECT_DIR))
+
 import streamlit as st
 import pandas as pd
 import plotly.express as px
-from pathlib import Path
+
 from backend.gemni import chatbot_response
-from pathlib import Path
 #cd D:\SuperStoreAnalytics
 
 #.\venv\Scripts\Activate.ps1

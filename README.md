@@ -184,7 +184,8 @@ SuperStoreAnalytics/
 Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+
+https://github.com/inshal-qazi/SuperStoreAnalytics.git
 ```
 
 Move into the project directory:
