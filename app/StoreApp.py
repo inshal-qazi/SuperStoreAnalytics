@@ -13,9 +13,22 @@ import pandas as pd
 import plotly.express as px
 
 from backend.gemni import chatbot_response
-#cd D:\SuperStoreAnalytics
 
-#.\venv\Scripts\Activate.ps1
+# Dashboard Colour Palette
+COLORS = {
+    "Furniture": "#3B82F6",
+    "Office Supplies": "#14B8A6",
+    "Technology": "#8B5CF6",
+    "Sales": "#38BDF8",
+    "Profit": "#10B981",
+    "Negative": "#F43F5E",
+    "Discount": "#F59E0B",
+    "Background": "#0E1117",
+    "Panel": "#1E293B",
+    "Text": "#F8FAFC",
+    "Secondary Text": "#94A3B8"
+}
+
 
 #python -m streamlit run .\app\StoreApp.py
 # =========================================================
@@ -612,7 +625,6 @@ category_data = pd.DataFrame({
 c1, c2 = st.columns(2)
 
 with c1:
-
     st.markdown("#### Sales by Category")
 
     fig_cat_sales = px.bar(
@@ -620,24 +632,36 @@ with c1:
         x="Category",
         y="Sales",
         color="Category",
+        color_discrete_map={
+            "Furniture": COLORS["Furniture"],
+            "Office Supplies": COLORS["Office Supplies"],
+            "Technology": COLORS["Technology"]
+        },
         template="plotly_dark",
         text_auto=".2s"
     )
 
     fig_cat_sales.update_layout(
         height=350,
-        paper_bgcolor="#0B1120",
-        plot_bgcolor="#111827",
-        showlegend=False
+        paper_bgcolor=COLORS["Background"],
+        plot_bgcolor=COLORS["Panel"],
+        font=dict(color=COLORS["Text"]),
+        showlegend=False,
+        margin=dict(l=60, r=30, t=50, b=60)
     )
 
-    st.plotly_chart(
-        fig_cat_sales,
-        use_container_width=True
+    fig_cat_sales.update_xaxes(
+        tickfont=dict(color=COLORS["Text"])
     )
+
+    fig_cat_sales.update_yaxes(
+        tickfont=dict(color=COLORS["Text"]),
+        gridcolor="#334155"
+    )
+
+    st.plotly_chart(fig_cat_sales, use_container_width=True)
 
 with c2:
-
     st.markdown("#### Profit by Category")
 
     fig_cat_profit = px.bar(

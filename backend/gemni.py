@@ -6,7 +6,7 @@ from google import genai
 from backend.database import run_query
 from backend.sql_validator import validate_sql
 import streamlit as st
-
+#python -m streamlit run .\app\StoreApp.py
 # Find project root
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 
