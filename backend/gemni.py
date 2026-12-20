@@ -34,7 +34,7 @@ client = genai.Client(api_key=API_KEY)
 def ask_gemini(prompt):
 
     response = client.models.generate_content(
-        model="gemini-3.5-flash",
+        model="gemini-3.6-flash",
         contents=prompt
     )
 
